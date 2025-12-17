@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💎 Luxe Parfums - Boutique Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #2c2c2c 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(26, 26, 26, 0.95);
+            border-bottom: 2px solid #D4AF37;
+            padding: 1rem 2rem;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4AF37;
+        }
+
+        .panier-btn {
+            background: #D4AF37;
+            color: black;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .panier-count {
+            background: black;
+            color: #D4AF37;
+            border-radius: 50%;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #D4AF37;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .produits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .produit-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .produit-card:hover {
+            transform: translateY(-5px);
+            border-color: #D4AF37;
+        }
+
+        .produit-image {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .produit-marque {
+            color: #D4AF37;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .produit-nom {
+            font-size: 1.4rem;
+            margin: 0.5rem 0;
+        }
+
+        .produit-description {
+            color: #ccc;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .produit-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .produit-prix {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #D4AF37;
+        }
+
+        .btn-ajouter {
+            background: #D4AF37;
+            color: black;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-ajouter:hover {
+            background: #FFD700;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #D4AF37;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #D4AF37;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #333;
+            margin-top: 3rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #D4AF37;
+            color: black;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: bold;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">💎 Luxe Parfums</div>
+            <button class="panier-btn" onclick="afficherPanier()">
+                🛍️ Panier <span class="panier-count" id="panierCount">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>L'Art de la Parfumerie</h1>
+        <p>Découvrez des fragrances exceptionnelles créées avec passion</p>
+    </section>
+
+    <!-- Produits -->
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 2rem; color: #D4AF37;">Notre Collection Exclusive</h2>
+        
+        <div class="produits-grid">
+            {% for parfum in parfums %}
+            <div class="produit-card">
+                <div class="produit-image">{{ parfum.image }}</div>
+                <div class="produit-marque">{{ parfum.marque }}</div>
+                <h3 class="produit-nom">{{ parfum.nom }}</h3>
+                <p class="produit-description">{{ parfum.description }}</p>
+                <div class="produit-footer">
+                    <div class="produit-prix">{{ parfum.prix }}€</div>
+                    <button class="btn-ajouter" onclick="ajouterAuPanier({{ parfum.id }})">
+                        🛒 Ajouter
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Luxe Parfums - Boutique de Prestige</p>
+        <p style="margin-top: 1rem; opacity: 0.7;">
+            <a href="/api/health" style="color: #D4AF37; text-decoration: none;">Santé</a> | 
+            <a href="/api/parfums" style="color: #D4AF37; text-decoration: none;">API Parfums</a>
+        </p>
+    </footer>
+
+    <!-- Panier Modal -->
+    <div id="panierModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fermerPanier()">&times;</span>
+            <h2 style="color: #D4AF37; margin-bottom: 1rem;">🛒 Votre Panier</h2>
+            <div id="panierContent">
+                <!-- Contenu dynamique -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function ajouterAuPanier(parfumId) {
+            fetch('/api/ajouter-panier', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ parfum_id: parfumId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification(data.message);
+                    document.getElementById('panierCount').textContent = data.panier_count;
+                }
+            });
+        }
+
+        function afficherPanier() {
+            fetch('/api/panier')
+                .then(response => response.json())
+                .then(data => {
+                    let html = '';
+                    if (data.items.length === 0) {
+                        html = '<p style="text-align: center; color: #ccc;">Votre panier est vide</p>';
+                    } else {
+                        data.items.forEach(item => {
+                            html += `
+                                <div style="border-bottom: 1px solid #333; padding: 1rem 0;">
+                                    <strong style="color: #D4AF37;">${item.nom}</strong><br>
+                                    <small>${item.marque} - ${item.prix}€</small>
+                                </div>
+                            `;
+                        });
+                        html += `
+                            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #D4AF37;">
+                                <div style="display: flex; justify-content: space-between; font-weight: bold; color: #D4AF37;">
+                                    <span>Total:</span>
+                                    <span>${data.total}€</span>
+                                </div>
+                                <button onclick="viderPanier()" style="background: #ff6b6b; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 10px; cursor: pointer; width: 100%; margin-top: 1rem;">
+                                    🗑️ Vider le Panier
+                                </button>
+                            </div>
+                        `;
+                    }
+                    document.getElementById('panierContent').innerHTML = html;
+                    document.getElementById('panierModal').style.display = 'block';
+                });
+        }
+
+        function fermerPanier() {
+            document.getElementById('panierModal').style.display = 'none';
+        }
+
+        function viderPanier() {
+            fetch('/api/vider-panier', { method: 'DELETE' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification(data.message);
+                        document.getElementById('panierCount').textContent = data.panier_count;
+                        fermerPanier();
+                    }
+                });
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Charger le compte du panier au démarrage
+        fetch('/api/panier')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('panierCount').textContent = data.count;
+            });
+    </script>
+</body>
+</html>
